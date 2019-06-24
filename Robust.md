@@ -1,0 +1,1 @@
+Python implementation of various robust optimisation methods, as described in: ''On the Exploitation of Search History and Accumulative Sampling in Robust Optimisation'' [K. Alyahya, K. Doherty, O. E. Akman and J. E. Fieldsend, _GECCO ’17 Companion, July 15-19, 2017_]
