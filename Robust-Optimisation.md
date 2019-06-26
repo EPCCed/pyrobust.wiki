@@ -24,5 +24,5 @@ We will demonstrate using Robust to solve a one-dimensional optimisation problem
 
 Plotting this function with x in the range [-2, 3] gives:
 
-[[images/1D-function.png]]
+[[images/1d_TP1_BrankeFei2016.png]]
 
