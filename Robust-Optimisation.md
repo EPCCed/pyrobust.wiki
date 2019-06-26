@@ -46,4 +46,4 @@ We then create an instance of the Robust optimiser and pass it out problem, the 
 optimiser = robust.robust(max_pop_size, MyProblem, use_history=None, resample='wasserstein')
 ```
 
-In this example we have chosen not to use the search history of individuals to improve their robust fitness estimate. We have however chosen to improve the robust fitness of the elite population by resampling them for new solutions. DEFINE ELITE POPULATION.
+In this example we have chosen not to use the search history of individuals to improve their robust fitness estimate. We have however chosen to improve the robust fitness of the elite population by resampling it using the Wasserstein resampling methods REF?. DEFINE ELITE POPULATION.
