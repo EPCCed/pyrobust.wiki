@@ -13,10 +13,10 @@ The Python implementation of Robust requires Python 3, Numpy (https://www.numpy.
 You can install pyrobust using pip:
 
 ```
-pip install pyrobust
+pip TBC
 ```
 
 ## Using pyrobust
 
-We will demonstrate using Robust to solve a one-dimensional optimisation problem. The function will we optimise is:
+We will demonstrate using Robust to solve a one-dimensional optimisation problem. The function will we optimise is from [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/):
 
