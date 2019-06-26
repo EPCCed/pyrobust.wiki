@@ -30,7 +30,20 @@ This function has one global minimum, which we will find with pyrobust using the
 
 Generally, we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class that implement a set of key functions that specify the objective function (or 'fitness'), problem bounds,  
 
-However, before we get stuck into writing our own problem class, we will first use a ready-defined problem class, the GECCO2017 problem. This problem was used to generate the results in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/). It defines the evolutionary methods needed to create new individuals and 'getter' methods for the various bounds of the problem. All we need to do is pass our objective function (or 'fitness' function) and various problem-specific parameters to the GECCO2017 class. All the following example code can be found [here](https://github.com/EPCCed/pyrobust-examples/blob/master/pyrobust_1d_example.py)
+However, before we get stuck into writing our own problem class, we will first use a ready-defined problem class, the GECCO2017 problem for a 1d problem. This problem was used to generate the results in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/) and the complete example code can be found [here](https://github.com/EPCCed/pyrobust-examples/blob/master/pyrobust_1d_example.py). 
+
+GECCO2017 defines all the problem methods we need, such as evolutionary methods needed to create new individuals and 'getter' methods for the various bounds of the problem. All we need to do is pass our objective function (or 'fitness' function) and specify a problem parameters to the GECCO2017 class. 
 
 ```
+MyProblem = GECCO2017.GECCO2017(bounds, disturbance_bounds, 
+                                objective_func, crossover_rate,
+                                mutation_rate, mutation_width)
+```
 
+We then create an instance of the Robust optimiser and pass it out problem, the maximum population size and the whichever robust method options we choose, e.g.:
+
+```
+optimiser = robust.robust(max_pop_size, MyProblem, use_history=None, resample='wasserstein')
+```
+
+In this example we have chosen not to use the search history of individuals to improve their robust fitness estimate. We have however chosen to improve the robust fitness of the elite population by resampling them for new solutions. DEFINE ELITE POPULATION.
