@@ -47,3 +47,18 @@ optimiser = robust.robust(max_pop_size, MyProblem, use_history=None, resample='w
 ```
 
 In this example we have chosen not to use the search history of individuals to improve their robust fitness estimate. We have however chosen to improve the robust fitness of the elite population by resampling it using the Wasserstein resampling methods REF?. DEFINE ELITE POPULATION.
+
+We then create the initial population (default is to uniformly sample individuals):
+
+```
+optimiser.create_initial_population(initial_pop_size)
+```
+
+and run the optimiser for a maximum number of objective function evaluations and obtain the 3 best solutions
+
+```
+optimiser.run(max_evaluations)
+top_results =  optimiser.get_best(3) 
+```
+
+RESULTS
