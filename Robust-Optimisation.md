@@ -18,11 +18,11 @@ pip TBC
 
 ## Using pyrobust
 
-We will demonstrate using Robust to solve a one-dimensional optimisation problem. The function will we minimise is function **TP 1** from [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/):
+We will demonstrate using Robust to solve a one-dimensional optimisation problem. The function will we minimise is function **TP 1** with disturbance interval [-1, 1] from [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/):
 
 [[images/TP1Eq_BrankeFei2016.png]]
 
-Plotting this function with x in the range [-2, 3] gives:
+Plotting this function with x in the range [0, 10] gives:
 
 [[images/1d_TP1_BrankeFei2016.png]]
 
