@@ -8,7 +8,7 @@
    - [Credits](Home#credits)
 * [Basic Usage](Basic-usage)
    - [A 1D example](Basic-usage#a-one-dimensional-example)
-* [General advice for using pynmmso](Advice-for-usage)
+* [General advice for using pyrobust](Advice-for-usage)
 * [More advanced topics](More-advanced-topics)
 
 ## Introduction
