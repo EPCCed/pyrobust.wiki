@@ -1,6 +1,6 @@
 ## A one-dimensional example
 
-Here we will use Robust to solve a one-dimensional optimisation problem. The function we wish to minimise is function **TP 1** within the problem range [0, 10] from [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/):
+Here we will use pyrobust by solving a one-dimensional optimisation problem. The function we will minimise is the **TP1** function withing the bounds [0, 10] (see [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/)):
 
 [[images/TP1Eq_BrankeFei2016.png]]
 
