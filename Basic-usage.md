@@ -1,18 +1,20 @@
 ## A one-dimensional example
 
-We will demonstrate using Robust to solve a one-dimensional optimisation problem. The function will we minimise is function **TP 1** with disturbance interval [-1, 1] from [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/):
+Here we will use Robust to solve a one-dimensional optimisation problem. The function we wish to minimise is function **TP 1** within the problem range [0, 10] from [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/):
 
 [[images/TP1Eq_BrankeFei2016.png]]
 
-Plotting this function with x in the range [0, 10] gives:
+Plotting this function within the problem range gives:
 
 [[images/1d_TP1_BrankeFei2016.png]]
 
-This function has one global minimum, which we will find with pyrobust using the various available robust optimisation methods. 
+TP1 has one global minimum, which we will find with pyrobust using the various robust optimisation options. 
 
-Generally, we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class that implement a set of key functions that specify the objective function (or 'fitness'), problem bounds,  
+For Robust problems, in addition to the problem range we also need to define the range of the disturbance neighbourhood. The disturbance neighbourhood defines the region around a solution in which the solution should remain be robust to perturbations. For this example, the disturbance interval will be [-1, 1]. The disturbance interval can be set manually (as we do here), or it can be generated from various options (described later).  
 
-However, before we get stuck into writing our own problem class, we will first use a ready-defined problem class, the GECCO2017 problem for a 1d problem. This problem was used to generate the results in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/) and the complete example code can be found [here](https://github.com/EPCCed/pyrobust-examples/blob/master/pyrobust_1d_example.py). 
+Generally, when solving a problem we will need to write Python code that captures the Robust problem we wish to solve. Problems must be written as a Python class that implement a set of key functions that specify, for example, the objective function (or 'fitness'), and the various bounds (problem, disturbance neighbourhood).
+
+However, before we get stuck into writing our own Robust problem class, we will first use a ready-defined problem class, the GECCO2017 problem for a 1d problem. This problem was used to generate the results in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/) and the complete example code can be found [here](https://github.com/EPCCed/pyrobust-examples/blob/master/pyrobust_1d_example.py). 
 
 GECCO2017 defines all the problem methods we need, such as evolutionary methods needed to create new individuals and 'getter' methods for the various bounds of the problem. All we need to do is pass our objective function (or 'fitness' function) and specify a problem parameters to the GECCO2017 class. 
 
