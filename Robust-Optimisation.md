@@ -1,4 +1,19 @@
-Python implementation of various robust optimisation methods, as described in: _[On the Exploitation of Search History and Accumulative Sampling in Robust Optimisation](https://ore.exeter.ac.uk/repository/handle/10871/27155)_ by K. Alyahya, K. Doherty, O. E. Akman and J. E. Fieldsend, GECCO ’17 Companion, July 15-19, 2017.
+## Contents
+
+* [Home](.)
+   - [Introduction](Home#introduction)
+   - [Installation](Home#install-pyrobust)
+   - [Example code](Home#example-code)
+   - [Bugs](Home#bugs)
+   - [Credits](Home#credits)
+* [Basic Usage](Basic-usage)
+   - [A 1D example](Basic-usage#a-one-dimensional-example)
+* [General advice for using pynmmso](Advice-for-usage)
+* [More advanced topics](More-advanced-topics)
+
+## Introduction
+
+pyrobust is a python implementation of various robust optimisation methods, as described in: _[On the Exploitation of Search History and Accumulative Sampling in Robust Optimisation](https://ore.exeter.ac.uk/repository/handle/10871/27155)_ by K. Alyahya, K. Doherty, O. E. Akman and J. E. Fieldsend, GECCO ’17 Companion, July 15-19, 2017.
 
 Please reference this paper if you undertake work utilising this code.
 
@@ -15,6 +30,36 @@ You can install pyrobust using pip:
 ```
 pip TBC
 ```
+## Example code
+
+The code for the examples in this documentation can be found at https://github.com/EPCCed/pyrobust-examples.
+
+
+## Bugs
+
+Bugs can be reported [via Github](https://github.com/EPCCed/pynmmso/issues). We'd also be keen for feedback on this documentation and the examples provided.
+
+## Credits
+
+The following people have contributed to this project:
+
+* Professor Jonathan Fieldsend, Computer Science, University of Exeter
+* Dr Ozgur Akman, Mathematics, University of Exeter
+* Dr Khulood Alyahya, Computer Science, University of Exeter
+* Ally Hume, EPCC, University of Edinburgh
+* Dr Chris Wood, EPCC, University of Edinburgh
+* Dr Neelofer Banglawala, EPCC, University of Edinburgh
+* Professor Andrew J Millar, Chair of Systems Biology, The University of Edinburgh
+* Dr Kevin Doherty
+* Benjamin J. Wareham
+
+Thanks to the following tools used to produce the graphs on this documentation:
+
+* pyDOE (https://URL)
+* sobol (https://URL)
+* libRoadRunner (http://libroadrunner.org/)
+
+This work was supported by the Engineering and Physical Sciences Research Council (grant number [EP/N018125/1](https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/N018125/1))
 
 ## Using pyrobust
 
