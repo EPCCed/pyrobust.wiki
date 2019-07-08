@@ -60,6 +60,3 @@ Thanks to the following tools used to produce the graphs on this documentation:
 * libRoadRunner (http://libroadrunner.org/)
 
 This work was supported by the Engineering and Physical Sciences Research Council (grant number [EP/N018125/1](https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/N018125/1))
-
-
-[Robust Optimisation](https://github.com/EPCCed/pyrobust/wiki/Robust-Optimisation)
