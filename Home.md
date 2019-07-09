@@ -23,9 +23,9 @@ Code to run benchmark problems using `pynmmso` can be found at: https://github.c
 
 ## Install pyrobust
 
-The Python implementation of Robust requires Python 3, Numpy (https://www.numpy.org/), Scipy (https://www.scipy.org/), pyDOE for Latin Hypercube sampling (https://pythonhosted.org/pyDOE/) and sobol for Sobol sampling (https://pypi.org/project/sobol/). 
+The Python implementation of Robust requires Python 3, Numpy (https://www.numpy.org/), Scipy (https://www.scipy.org/), pyDOE for Latin Hypercube sampling (https://pythonhosted.org/pyDOE/) and sobol_seq for Sobol sampling (https://pypi.org/project/sobol_seq/). 
 
-You can install the above dependencies, and pyrobust, using pip, e.g.:
+You can install the above dependencies and pyrobust using pip, e.g.:
 
 ```
 pip install pyrobust
