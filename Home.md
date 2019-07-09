@@ -56,8 +56,7 @@ The following people have contributed to this project:
 
 Thanks to the following tools used to produce the graphs on this documentation:
 
-* pyDOE (https://URL)
-* sobol (https://URL)
-* libRoadRunner (http://libroadrunner.org/)
+* pyDOE (https://pythonhosted.org/pyDOE/)
+* sobol_seq (https://pypi.org/project/sobol_seq/)
 
 This work was supported by the Engineering and Physical Sciences Research Council (grant number [EP/N018125/1](https://gow.epsrc.ukri.org/NGBOViewGrant.aspx?GrantRef=EP/N018125/1))
