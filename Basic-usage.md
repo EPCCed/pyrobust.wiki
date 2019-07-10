@@ -20,7 +20,7 @@ bounds = [[0], [10]]
 disturbance_bounds = [[-1], [1]]
 ```
 
-Generally, when using pyrobust we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class (the Robust problem class) that implements a set of key methods: the objective function or 'fitness' function, a method to create and evolve a new individual and methods to return the various bounds (problem, disturbance neighbourhood).
+Generally, when using pyrobust we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class (the Robust problem class) that implements a set of key methods: the objective function or 'fitness' function, a method to create a new individual and methods to return the various bounds (problem, disturbance neighbourhood).
 
 Here we will instead use the ready-defined default problem class, RobustDefaultProblem. This class defines methods for creating individuals based on the work in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/):
 
@@ -64,7 +64,7 @@ We then create an instance of the Robust optimiser and pass it the Robust proble
 optimiser = robust.robust(max_pop_size, MyProblem, resample='wasserstein')
 ```
 
-As described in the [Introduction](Home#introduction) are 3 methods for improving the robust fitness estimate of an individual: (1) resampling elite individuals (option: `resampling`) or (2) using the population's search history to (a) improve an individual's robust fitness (option: `use_history`) and (b) improve the robust fitness estimate of the neighbours of a given individual (option: `update_history`). In the above code snippet, resampling has been set, specifically using the `Wasserstein` resampling method [REF]. 
+As described in the [Introduction](Home#introduction), there are 3 methods for improving the robust fitness estimate of an individual: (1) resampling elite individuals (option: `resampling`), (2) using the population's search history to improve an individual's robust fitness (option: `use_history`) or (3) improving the robust fitness estimate of the neighbours of a given individual (option: `update_history`). In the above code snippet, resampling has been set, specifically using the `Wasserstein` resampling method [REF]. 
 
 We then create the initial population (the default is to sample individuals from a uniform distribution):
 
