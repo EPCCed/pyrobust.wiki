@@ -14,7 +14,7 @@ TP1 has one global minimum, which we will find with pyrobust using the various r
 
 For Robust problems, in addition to the problem bounds we also need to define the bounds of the disturbance neighbourhood. The disturbance neighbourhood defines the region around a solution within which the solution should remain optimal, or robust, if perturbed. For this example, the 1d disturbance bounds will be [-1, 1]. The disturbance bounds can be set manually (as we do here), or it can be generated from various options (described later).  
 
-Generally, when using pyrobust we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class, the Robust problem class, that implement a set of key methods to specify the objective function or 'fitness', how to create a new inividual ('evoloving methods') and various bounds (problem, disturbance neighbourhood).
+Generally, when using pyrobust we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class (the Robust problem class) that implement a set of key methods to specify the objective function or 'fitness', how to create a new individual ('evolving methods') and various bounds (problem, disturbance neighbourhood).
 
 However, before we get stuck into writing our own Robust problem class, we will first use the ready-defined default problem class, RobustDefaultProblem. This class defines methods for creating individuals based on the work in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/). All we need to do is supply the various bounds of the problem and an objective function. We can create an instance of the RobustDefaultProblem class likeso:
 
