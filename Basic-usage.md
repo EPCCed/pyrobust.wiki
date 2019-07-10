@@ -1,6 +1,6 @@
 ## A one-dimensional example
 
-Here we will use pyrobust to solve a one-dimensional optimisation problem. The complete example code can be found [here](https://github.com/EPCCed/pyrobust-examples/blob/master/pyrobust_1d_example.py). 
+Here we will use pyrobust to solve a one-dimensional optimisation problem. The example code can be found [here](https://github.com/EPCCed/pyrobust-examples/blob/master/pyrobust_1d_example.py). 
 
 The function we will minimise is the TP1 function (see [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/)) within the 1d bounds [0, 10]:
 
@@ -25,6 +25,11 @@ Generally, when using pyrobust we will need to write Python code that captures t
 Here we will instead use the ready-defined default problem class, RobustDefaultProblem. This class defines methods for creating individuals based on the work in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/):
 
 ```
+class RobustDefaultProblem(object):
+
+    def __init__(self, bounds, disturbance_bounds, fitness_func, ...):
+        ...
+
     def get_bounds(self):
         ...
 
