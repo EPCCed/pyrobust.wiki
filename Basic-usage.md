@@ -27,7 +27,7 @@ MyProblem = rdp.RobustDefaultProblem(bounds, disturbance_bounds, objective_func)
 We then create an instance of the Robust optimiser and pass it the Robust problem we have defined (as above), together with the maximum population size and various robust optimisations options we might choose, e.g.:
 
 ```
-optimiser = robust.robust(max_pop_size, MyProblem, use_history=False, update_history=False, resample='wasserstein')
+optimiser = robust.robust(max_pop_size, MyProblem, resample='wasserstein')
 ```
 
 TODO: 
