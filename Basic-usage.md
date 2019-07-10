@@ -80,7 +80,7 @@ num_best = 3
 x, robust_fitness_estimate =  optimiser.get_best(num_best) 
 ```
 
-Here is an example of the output we get when we run the example:
+Running this example code produces output similar to the following:
 
 ```
 top 3 results (x, fitness estimate):
