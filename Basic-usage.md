@@ -6,7 +6,7 @@ The function we will minimise is the TP1 function (see [Efficient Sampling When 
 
 [[images/TP1Eq_BrankeFei2016.png]]
 
-Plotting this function within the problem range gives:
+Plotting this function within the problem bounds gives:
 
 [[images/1d_TP1_BrankeFei2016.png]]
 
