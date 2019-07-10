@@ -2,7 +2,7 @@
 
 Here we will use pyrobust to solve a one-dimensional optimisation problem. The complete example code can be found [here](https://github.com/EPCCed/pyrobust-examples/blob/master/pyrobust_1d_example.py). 
 
-The function we will minimise is the TP1 function (see [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/)) within bounds [0, 10]:
+The function we will minimise is the TP1 function (see [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/)) within the 1d bounds [0, 10]:
 
 [[images/TP1Eq_BrankeFei2016.png]]
 
@@ -12,7 +12,7 @@ Plotting this function within the problem bounds gives:
 
 TP1 has one global minimum, which we will find with pyrobust using the various robust optimisation options. 
 
-For Robust problems, in addition to the problem bounds we also need to define the bounds of the disturbance neighbourhood. The disturbance neighbourhood defines the region around a solution in which the solution should remain be robust to perturbations. For this example, the disturbance interval will be [-1, 1]. The disturbance interval can be set manually (as we do here), or it can be generated from various options (described later).  
+For Robust problems, in addition to the problem bounds we also need to define the bounds of the disturbance neighbourhood. The disturbance neighbourhood defines the region around a solution within which the solution should remain optimal, or robust, if perturbed. For this example, the 1d disturbance bounds will be [-1, 1]. The disturbance interval can be set manually (as we do here), or it can be generated from various options (described later).  
 
 Generally, when solving a problem we will need to write Python code that captures the Robust problem we wish to solve. Problems must be written as a Python class that implement a set of key functions that specify, for example, the objective function (or 'fitness'), and the various bounds (problem, disturbance neighbourhood).
 
