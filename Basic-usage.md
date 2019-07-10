@@ -2,7 +2,7 @@
 
 Here we will use pyrobust to solve a one-dimensional optimisation problem. The complete example code can be found [here](https://github.com/EPCCed/pyrobust-examples/blob/master/pyrobust_1d_example.py). 
 
-The function we will minimise is the TP1 function within bounds [0, 10] from [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/):
+The function we will minimise is the TP1 function (see [Efficient Sampling When Searching for Robust Solutions, Branke and Fei 2016](http://wrap.warwick.ac.uk/112798/)) within bounds [0, 10]:
 
 [[images/TP1Eq_BrankeFei2016.png]]
 
