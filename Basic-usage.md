@@ -12,11 +12,40 @@ Plotting this function within the problem bounds gives:
 
 TP1 has one global minimum, which we will find with pyrobust using the various robust optimisation options. 
 
-For Robust problems, in addition to the problem bounds we also need to define the bounds of the disturbance neighbourhood. The disturbance neighbourhood defines the region around a solution within which the solution should remain optimal, or robust, if perturbed. For this example, the 1d disturbance bounds will be [-1, 1]. The disturbance bounds can be set manually (as we do here), or it can be generated from various options (described later).  
+For Robust problems, in addition to the problem bounds we also need to define the bounds of the disturbance neighbourhood. The disturbance neighbourhood defines the region around a solution within which the solution should remain optimal, or robust, if perturbed. For this example, the 1d disturbance bounds will be [-1, 1]. The disturbance bounds can be set manually (as we do here), or it can be generated from various options (described later). Bounds are defined as a list of
+lower bounds per dimenion (list) and upper bounds per dimension (list):
 
-Generally, when using pyrobust we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class (the Robust problem class) that implement a set of key methods to specify the objective function or 'fitness', how to create a new individual ('evolving methods') and various bounds (problem, disturbance neighbourhood).
+```
+bounds = [[0], [10]] 
+disturbance_bounds = [[-1], [1]]
+```
 
-However, before we get stuck into writing our own Robust problem class, we will first use the ready-defined default problem class, RobustDefaultProblem. This class defines methods for creating individuals based on the work in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/). All we need to do is supply the various bounds of the problem and an objective function. We can create an instance of the RobustDefaultProblem class likeso:
+Generally, when using pyrobust we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class (the Robust problem class) that implements a set of key methods: the objective function or 'fitness', a method to create and evolve a new individual and methods to return the various bounds (problem, disturbance neighbourhood).
+
+Here we will instead use the ready-defined default problem class, RobustDefaultProblem. This class defines methods for creating individuals based on the work in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/):
+
+```
+    def get_bounds(self):
+        ...
+
+    def get_disturbance_bounds(self):
+        ...
+
+    def calc_fitness(self, x):
+        ...
+
+    # creates new individual 
+    def create_new_individual(self, parents):
+       ...
+
+    # !!! DO NO EDIT !!!
+    # wrapper for adding individual to population
+    def add_individual(self, x_idx):
+        ...
+```
+
+
+All we need to do is supply the various bounds of the problem and the objective function we want to minimise i.e. TP1. We can create an instance of the RobustDefaultProblem class like so:
 
 ```
 import robust_default_problem as rdp 
@@ -24,27 +53,32 @@ import robust_default_problem as rdp
 MyProblem = rdp.RobustDefaultProblem(bounds, disturbance_bounds, objective_func)
 ```
 
-We then create an instance of the Robust optimiser and pass it the Robust problem we have defined (as above), together with the maximum population size and various robust optimisations options we might choose, e.g.:
+We then create an instance of the Robust optimiser and pass it the Robust problem we have defined, together with the maximum population size and various robust optimisations options we might choose, e.g.:
 
 ```
 optimiser = robust.robust(max_pop_size, MyProblem, resample='wasserstein')
 ```
 
-TODO: 
-There are 3 options for improving the robust fitness estimate: (1) resample the best (or fittest) individuals in the population to generate new individuals, (2) use the search history of the population to (a) improve an individual's robust fitness, and/or (b) improve a given individual's neighbours' robust fitness. In the above code snippet, we have chosen not to use the search history of individuals to improve their robust fitness estimate. We have however chosen to improve the robust fitness of the elite population by resampling it using the Wasserstein resampling methods [REF]. 
+As described in the [Introduction](Home#introduction) are 3 methods for improving the robust fitness estimate of an individual: (1) resampling elite individuals (option: `resampling`) or (2) using the population's search history to (a) improve an individual's robust fitness (option: `use_history`) and (b) improve the robust fitness estimate of the neighbours of a given individual (option: `update_history`). In the above code snippet, resampling has been set, specifically using the `Wasserstein` resampling method [REF]. 
 
-We then create the initial population (default is to uniformly sample individuals):
+We then create the initial population (the default is to sample individuals from a uniform distribution):
 
 ```
 optimiser.create_initial_population(initial_pop_size)
 ```
 
-and run the optimiser for a maximum number of objective function evaluations and obtain the 3 best solutions
+and run the optimiser for a maximum number of objectives function evaluations and obtain the 3 best solutions
 
 ```
 optimiser.run(max_evaluations)
 num_best = 3
-top_results =  optimiser.get_best(num_best) 
+x, robust_fitness_estimate =  optimiser.get_best(num_best) 
 ```
 
-RESULTS
+We can get the final results
+
+```
+top 3 results (x, fitness estimate):
+ [([7.527254615273577], 0.05588700275444458), ([7.610323579855468], 0.05817164685779885), ([7.643046807120281], 0.0600439419799339)]
+```
+
