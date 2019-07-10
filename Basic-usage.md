@@ -64,7 +64,7 @@ We then create an instance of the Robust optimiser and pass it the Robust proble
 optimiser = robust.robust(max_pop_size, MyProblem, resample='wasserstein')
 ```
 
-As described in the [Introduction](Home#introduction), there are 3 methods for improving the robust fitness estimate of an individual: (1) resampling elite individuals (option: `resampling`), (2) using the population's search history to improve an individual's robust fitness (option: `use_history`) or (3) improving the robust fitness estimate of the neighbours of a given individual (option: `update_history`). In the above code snippet, resampling has been set, specifically using the `Wasserstein` resampling method [REF]. 
+As explained in the [Introduction](Home#introduction), there are 3 methods for improving the robust fitness estimate: (1) resampling elite individuals (option: `resampling`), (2) using the population's search history to improve an individual's robust fitness estimate (option: `use_history`) or (3) using an individual to update the robust fitness estimate of its neighbours (option: `update_history`). In the above code snippet, the `resampling` option has been set to use the `Wasserstein` resampling method [REF]. 
 
 We then create the initial population (the default is to sample individuals from a uniform distribution):
 
