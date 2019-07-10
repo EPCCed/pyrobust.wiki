@@ -43,7 +43,8 @@ and run the optimiser for a maximum number of objective function evaluations and
 
 ```
 optimiser.run(max_evaluations)
-top_results =  optimiser.get_best(3) 
+num_best = 3
+top_results =  optimiser.get_best(num_best) 
 ```
 
 RESULTS
