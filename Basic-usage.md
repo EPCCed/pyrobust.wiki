@@ -20,7 +20,7 @@ bounds = [[0], [10]]
 disturbance_bounds = [[-1], [1]]
 ```
 
-Generally, when using pyrobust we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class (the Robust problem class) that implements a set of key methods: the objective function or 'fitness', a method to create and evolve a new individual and methods to return the various bounds (problem, disturbance neighbourhood).
+Generally, when using pyrobust we will need to write Python code that captures the problem we wish to solve. Problems must be written as a Python class (the Robust problem class) that implements a set of key methods: the objective function or 'fitness' function, a method to create and evolve a new individual and methods to return the various bounds (problem, disturbance neighbourhood).
 
 Here we will instead use the ready-defined default problem class, RobustDefaultProblem. This class defines methods for creating individuals based on the work in [Efficient Sampling When Searching for Robust Solutions](http://wrap.warwick.ac.uk/112798/):
 
@@ -50,12 +50,12 @@ class RobustDefaultProblem(object):
 ```
 
 
-All we need to do is supply the various bounds of the problem and the objective function we want to minimise i.e. TP1. We can create an instance of the RobustDefaultProblem class like so:
+All we need to do is supply the various bounds of the problem and the fitness function we want to minimise i.e. TP1. We can create an instance of the RobustDefaultProblem class like so:
 
 ```
 import robust_default_problem as rdp 
 
-MyProblem = rdp.RobustDefaultProblem(bounds, disturbance_bounds, objective_func)
+MyProblem = rdp.RobustDefaultProblem(bounds, disturbance_bounds, fitness_func)
 ```
 
 We then create an instance of the Robust optimiser and pass it the Robust problem we have defined, together with the maximum population size and various robust optimisations options we might choose, e.g.:
