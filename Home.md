@@ -4,6 +4,7 @@
    - [Introduction](Home#introduction)
    - [Installation](Home#install-pyrobust)
    - [Example code](Home#example-code)
+   - [Benchmarks](Home#benchmarks)
    - [Bugs](Home#bugs)
    - [Credits](Home#credits)
 * [Basic Usage](Basic-usage)
@@ -16,8 +17,6 @@
 Robust optimisation aims to find solutions that, given a particular measure of robustness, remain optimal when perturbed within a defined disturbance neighbourhood. In a population of evolving solutions, or 'individuals', this is done by improving a solution's 'robust fitness' estimate. pyrobust is the python implementation of a set of robust optimisation methods developed by the University of Exeter (Prof. Jonathan E. Fieldsend's group). The core optimisation methods are: (1) resampling the best or elite individuals to find new individuals, (2) using the population's search history to improve an individual's robust fitness estimate and simiarly (3) improving the robust fitness estimate of the neighbours of a given individual. For further details see: _[On the Exploitation of Search History and Accumulative Sampling in Robust Optimisation](https://ore.exeter.ac.uk/repository/handle/10871/27155)_ by K. Alyahya, K. Doherty, O. E. Akman and J. E. Fieldsend, GECCO ’17 Companion, July 15-19, 2017.
 
 Please reference this paper if you undertake work utilising this code.
-
-Documentation for pyrobust can be found at: https://github.com/EPCCed/pyrobust/wiki
 
 
 ## Install pyrobust
@@ -32,8 +31,11 @@ pip install pyrobust
 
 ## Example code
 
-The code for the examples in this documentation can be found at https://github.com/EPCCed/pyrobust-examples.
+Code for the examples in this documentation can be found at https://github.com/EPCCed/pyrobust-examples.
 
+## Benchmarks
+
+Code to run benchmark problems can be found at: https://github.com/EPCCed/pyrobust-benchmarking
 
 ## Bugs
 
