@@ -9,6 +9,7 @@
    - [Credits](Home#credits)
 * [Basic Usage](Basic-usage)
    - [A 1D example](Basic-usage#a-one-dimensional-example)
+   - [A 2D example](Basic-usage#a-two-dimensional-example)
 * [General advice for using pyrobust](Advice-for-usage)
 * [More advanced topics](More-advanced-topics)
 

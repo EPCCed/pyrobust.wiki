@@ -58,7 +58,7 @@ import robust_default_problem as rdp
 MyProblem = rdp.RobustDefaultProblem(bounds, disturbance_bounds, fitness_func)
 ```
 
-We then create an instance of the Robust optimiser and pass it the Robust problem we have defined, together with the maximum population size and various robust optimisations options we might choose, e.g.:
+We then create an instance of the Robust optimiser and pass it the Robust problem we have defined, together with the maximum population size and the robust optimisations options we choose to turn on, e.g. resampling (by default this is set to None):
 
 ```
 optimiser = robust.robust(max_pop_size, MyProblem, resample='wasserstein')
@@ -87,4 +87,29 @@ top 3 results (x, fitness estimate):
  [([7.527254615273577], 0.05588700275444458), ([7.610323579855468], 0.05817164685779885), ([7.643046807120281], 0.0600439419799339)]
 ```
 
-### Exploring altenative options
+### Exploring additional robust fitness options
+
+We can turn on improvements to the robust fitness estimate by using the population's search history. A new individual's robust fitness estimate can be improved by using its neighbours' fitness with the `use_history` option (by default this is set to False):
+
+```
+optimiser = robust.robust(max_pop_size, MyProblem, use_history=True)
+```
+ 
+We can also improve an existing individual's robust fitness by using the fitness of new individuals if they are its neighbours with the `update_history` option (by default this is set to False):
+
+
+```
+optimiser = robust.robust(max_pop_size, MyProblem, update_history=True)
+```
+
+All these options can be set independently of each other. Note that when setting these options in this basic way, the default weighting method is the Wassserstein method, and the default sampling method is Latin Hypercube sampling. To choose different weighting and sampling methods, see Advanced Options.
+
+## A two-dimensional example
+
+To demonstrate a two dimensional example we will use the following function which is the same function as our 1D example but applied to both parameters and the result added together:
+
+x<sup>4</sup> - x<sup>3</sup> - 3x<sup>2</sup> + y<sup>4</sup> - y<sup>3</sup> - 3y<sup>2</sup>
+
+This functions looks like:
+
+[[images/2D-function_minima.png]]
