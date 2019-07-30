@@ -112,4 +112,4 @@ x<sup>4</sup> - x<sup>3</sup> - 3x<sup>2</sup> + y<sup>4</sup> - y<sup>3</sup> -
 
 This functions looks like:
 
-[[images/2D-function_minima.png]]
+[[images/2D_function_minima.png]]
